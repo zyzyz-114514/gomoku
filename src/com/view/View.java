@@ -1,4 +1,6 @@
-package com;
+package com.view;
+
+import com.model.Board;
 
 public class View {
     private String[][] board = new String[15][15];

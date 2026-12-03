@@ -1,4 +1,4 @@
-package com;
+package com.model;
 
 public class Board {
     // gpt说要把棋盘数据和绘制棋盘分开
@@ -8,9 +8,9 @@ public class Board {
     private final String[][] grid = new String[SIZE][SIZE];
 
     //三种显示符号，更加易于理解
-    public static final String EMPTY = "●";
-    public static final String BLACK = "X";
-    public static final String WHITE = "O";
+    public static final String EMPTY = "+";
+    public static final String BLACK = "●";
+    public static final String WHITE = "○";
 
     //绘制棋盘
     public Board() {
@@ -34,5 +34,17 @@ public class Board {
     // 落子
     public void place(int row, int col, String chess) {
         grid[row][col] = chess;
+    }
+
+    // Board 里加
+    public boolean isFull() {
+        for (int i = 0; i < SIZE; i++) {
+            for (int j = 0; j < SIZE; j++) {
+                if (EMPTY.equals(grid[i][j])) {
+                    return false;    // 还有一个空位就不算满
+                }
+            }
+        }
+        return true;
     }
 }

@@ -1,6 +1,9 @@
-package com;
+package com.controller;
 
-class Controller {
+import com.view.View;
+import com.model.Board;
+
+public class Controller {
     private Board board;
     //传入board方便判断
     public Controller(Board board) {
@@ -40,7 +43,7 @@ class Controller {
         return new int[]{rowNumber - 1, colChar - 'A'};
     }
 
-    public boolean areYouwin(int row, int col, String chess) {
+    public boolean areYouwin(int row, int col, String chess, View view) {
 
         //计算已连棋子个数
         int count = 1;
@@ -65,7 +68,7 @@ class Controller {
                 break;
             }
         }
-        if(checkWin(count, chess)){
+        if(checkWin(count, chess, view)){
             return true;
         }
         //判断不成功，重置
@@ -92,7 +95,7 @@ class Controller {
                 break;
             }
         }
-        if(checkWin(count, chess)){
+        if(checkWin(count, chess, view)){
             return true;
         }
         //判断不成功，重置
@@ -126,7 +129,7 @@ class Controller {
                 break;
             }
         }
-        if(checkWin(count, chess)){
+        if(checkWin(count, chess, view)){
             return true;
         }
         //判断不成功，重置
@@ -160,7 +163,7 @@ class Controller {
                 break;
             }
         }
-        if(checkWin(count, chess)){
+        if(checkWin(count, chess, view)){
             return true;
         }
         //判断不成功，重置
@@ -168,13 +171,15 @@ class Controller {
         return false;
     }
 
-    public boolean checkWin(int count, String chess) {
+    public boolean checkWin(int count, String chess, View view) {
         if(count>=5) {//五子相连
             if (chess.equals(Board.BLACK)){
+                view.paint(board);
                 System.out.println("黑方胜出!!!!!!");
                 return true;
             }
             if (chess.equals(Board.WHITE)){
+                view.paint(board);
                 System.out.println("白方胜出!!!!!!");
                 return true;
             }
